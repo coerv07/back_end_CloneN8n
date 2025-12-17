@@ -1,14 +1,25 @@
-import { Body, Controller, Post } from "@nestjs/common";
+import { Body, Controller, Inject, Post } from "@nestjs/common";
+import { WorkflowService } from "./workflow.service";
+import { ZodValidationPipe } from "../utils/validation";
+import { CreateWorkflowDto, CreateWorkflowSchema } from "./dtos/CreateWorkflowSchema";
 
-interface CreateWorkflowDto {
-    name: string;
-}
-
-@Controller('workflows')
+@Controller("workflows")
 export class WorkflowController {
-    @Post()
-    public async createWorkflow(@Body() body: CreateWorkflowDto) {
-        console.log(body);
-        return { message: 'Workflow criado', workflow: body };
-    }
+  constructor(
+    @Inject(WorkflowService)
+    private readonly workflowService: WorkflowService
+  ) {}
+
+  @Post()
+  async create(
+    @Body(new ZodValidationPipe(CreateWorkflowSchema))
+    body: CreateWorkflowDto
+  ) {
+    const workflow = await this.workflowService.createWorkflow(body);
+
+    return {
+      success: true,
+      data: workflow,
+    };
+  }
 }
