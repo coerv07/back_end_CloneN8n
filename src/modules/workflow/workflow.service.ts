@@ -32,7 +32,7 @@ export class WorkflowService {
     SELECT id, "name",
     to_char("createdAt" AT TIME ZONE 'UTC' AT TIME ZONE 'America/Sao_Paulo', 'DD/MM/YYYY HH24:MI:SS') AS "createdAt",
     to_char("updatedAt" AT TIME ZONE 'UTC' AT TIME ZONE 'America/Sao_Paulo', 'DD/MM/YYYY HH24:MI:SS') AS "updatedAt"
-    FROM public.workflow
+    FROM public."Workflow"
     ORDER BY "createdAt" DESC
     LIMIT ${limit} OFFSET ${offset}
       `);
