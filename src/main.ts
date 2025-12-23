@@ -5,6 +5,7 @@ import { ValidationPipe } from "@nestjs/common";
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  app.getHttpAdapter().getInstance().disable("etag");
   // 🔓 CORS configurado
   app.enableCors({
     origin: [
