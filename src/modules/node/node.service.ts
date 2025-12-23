@@ -31,4 +31,21 @@ export class NodeService {
       updatedAt: node.updatedAt,
     };
   }
+
+  public async findNodesByWorkflow(workflowId: string) {
+    const nodes = await this.prisma.node.findMany({
+      where: { workflowId },
+    });
+
+    return nodes.map((node) => ({
+      id: node.id,
+      workflowId: node.workflowId,
+      name: node.name,
+      type: node.type,
+      position: node.position as { x: number; y: number },
+      data: (node.data ?? {}) as Record<string, any>,
+      createdAt: node.createdAt,
+      updatedAt: node.updatedAt,
+    }));
+  }
 }
